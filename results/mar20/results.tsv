@@ -1,0 +1,12 @@
+idea	sharpe	annual_return	max_drawdown	hold_days	status	description
+baseline	1.6993	54.36%	-35.93%	1747	keep	全程持有，无交易成本
+single_large_loss	1.8966	54.94%	-27.04%	1609	keep	单日亏损>2%后次日空仓，新数据仍有效
+seasonal_monthly	2.1814	60.03%	-20.66%	1296	keep	跳过历史负收益月份(1/4/12月)，新数据Sharpe最高
+seasonal_large_loss	2.1274	51.50%	-14.61%	1206	keep	坏月份(1/4/12)+单日亏损>2%过滤，回撤极低但Sharpe不如seasonal_monthly
+single_large_loss_sameday	1.5042	41.94%	-30.94%	1608	discard	当天亏损>2%当天清仓，双重成本拖累Sharpe远不如次日版
+seasonal_monthly_large_loss	2.0075	48.92%	-17.91%	1208	discard	坏月份(1/4/12)+单日亏损>2%当日清仓，Sharpe不如次日版seasonal_large_loss
+rr_w40_csi25_strat_gain_scan	2.6587	72.27%	-18.53%	1367	discard	策略大涨扫描确认>3.5%最优，参数完全收敛
+rr_w40_csi25_bidirectional2	2.6302	70.10%	-18.53%	1366	discard	CSI1000双向信号扫描，最优不如单向跌信号
+final_robustness	2.6587	72.27%	-18.53%	1367	keep	前半段Sharpe2.692/后半段2.612，每年均跑赢，无明显过拟合
+final_components	2.6587	72.27%	-18.53%	1367	keep	各信号贡献：skip2.11→+partial2.50→+gain2.62→+csi2.66
+final_vs_seasonal	2.6587	72.27%	-18.53%	1367	keep	最终策略vs seasonal_partial_v4，每年几乎均跑赢，回撤更低
